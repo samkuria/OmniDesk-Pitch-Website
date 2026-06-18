@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniDesk Pitch | Centralized IT Helpdesk</title>
+    <style>
+        /* --- DESIGN SYSTEM & TYPOGRAPHY --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .mockup-container { margin: 0 auto; }
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover { background-color: var(--primary-dark); }
+
+        /* CSS MOCKUP DASHBOARD */
+        .mockup-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            height: 300px;
+            display: flex;
+        }
+
+        .mockup-sidebar {
+            width: 60px;
+            background: var(--dark);
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .mockup-dot { width: 12px; height: 12px; border-radius: 50%; background: #334155; }
+        .mockup-dot.active { background: var(--primary); }
+
+        .mockup-content {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+
+        .mockup-bar { height: 10px; background: #e2e8f0; border-radius: 4px; }
+
+        .mockup-card {
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            background: var(--light);
+            position: relative;
+        }
+
+        .pulse-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.5rem;
+            background: #dbeafe;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        /* --- PROBLEM STATEMENT --- */
+        .section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+        .bg-white { background-color: white; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .problem-box {
+            background: #fff5f5;
+            border-left: 4px solid #ef4444;
+            padding: 2rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+
+        .quote-box {
+            font-style: italic;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 800px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        /* --- SOLUTIONS & FEATURES --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card h3 { margin-bottom: 1rem; color: var(--primary); }
+
+        /* --- PROOF OF CONCEPT SIMULATOR --- */
+        .simulator-box {
+            background: var(--dark);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+        }
+
+        .sim-screen {
+            background: #1e293b;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            min-height: 150px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+        }
+
+        .sim-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.2s;
+        }
+        .sim-btn:hover { opacity: 0.9; }
+
+        .line-log { margin-bottom: 0.5rem; color: #94a3b8; }
+        .line-success { color: #34d399; font-weight: bold; }
+
+        /* --- ROADMAP TABLE --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th { background-color: #f1f5f9; }
+
+        .footer-ask {
+            text-align: center;
+            padding: 4rem 0;
+            background: var(--dark);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="container hero-grid">
+            <div>
+                <h1>Stop letting technology issues disrupt organizational operations.</h1>
+                <p class="hero-sub">OmniDesk is a centralized IT Helpdesk and Asset Management Platform that replaces fragmented communication with a structured, data-driven system.</p>
+                <button class="cta-btn" onclick="scrollToSection('demo')">See Live Simulation</button>
+            </div>
+            <!-- INLINE CSS INTERACTIVE MOCKUP -->
+            <div class="mockup-container">
+                <div class="mockup-sidebar">
+                    <div class="mockup-dot active"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                </div>
+                <div class="mockup-content">
+                    <div class="mockup-header">
+                        <div class="mockup-bar" style="width: 120px;"></div>
+                        <div class="mockup-bar" style="width: 40px; background: var(--success);"></div>
+                    </div>
+                    <div class="mockup-card">
+                        <span class="pulse-badge">Live System Tracking</span>
+                        <div class="mockup-bar" style="width: 70%; margin-bottom: 8px; background: var(--dark);"></div>
+                        <div class="mockup-bar" style="width: 40%; margin-bottom: 15px;"></div>
+                        <div class="mockup-bar" style="width: 90%; background: #cbd5e1;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROBLEM STATEMENT -->
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="section-title">⚠️ The Problem Statement</h2>
+            <div class="problem-box">
+                <strong>The Pain Point:</strong> Technical issues are currently reported inefficiently through a chaotic mix of phone calls, WhatsApp messages, and walk-in requests, while valuable office equipment is tracked using manual spreadsheets.
+            </div>
+            <div class="problem-box" style="background: #fef3c7; border-left-color: #f59e0b;">
+                <strong>The Cost:</strong> This fragmented approach causes delayed issue resolution, uneven IT workloads, difficult audits, and ultimately, reduced productivity across departments.
+            </div>
+            <p class="quote-box">"IT staff spend valuable time gathering information, identifying locations, and prioritizing requests instead of solving problems."</p>
+        </div>
+    </section>
+
+    <!-- SOLUTION & VALUE PROPOSITION -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💡 The Solution & Value Proposition</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 700px; margin: 0 auto 2rem;">
+                OmniDesk provides a single web portal for staff to submit requests, while giving IT teams a unified backend to manage tickets, track hardware, and monitor overall infrastructure health.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📍 Location-Aware Ticketing</h3>
+                    <p>Instantly links every request to a specific office, department, and impacted equipment.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🤖 Smart Assignment</h3>
+                    <p>Automatically routes work based on technician workload, expertise, availability, and priority.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 Digital Asset Management</h3>
+                    <p>Maintains a full inventory of computers, routers, and switches with maintenance and warranty history.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROOF OF CONCEPT (LIVE CODE INTERACTIVE DEMO) -->
+    <section class="section bg-white" id="demo">
+        <div class="container">
+            <h2 class="section-title">🛠️ Proof of Concept (The Demo)</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted);">
+                Test the core architecture of the platform right now. Click the button to watch how OmniDesk handles an incoming crisis seamlessly.
+            </p>
+            <div class="simulator-box">
+                <button class="sim-btn" onclick="startSimulation()">▶ Run Live Ticket Routing Simulation</button>
+                <div class="sim-screen" id="sim-screen">
+                    <div class="line-log">// System idle. Ready for data intake workflow...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPLEMENTATION & TIMELINE -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📈 Implementation & Next Steps</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Focus Area</th>
+                        <th>Core Deliverables</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Phase 1 (Weeks 1-2)</strong></td>
+                        <td>Support & Tickets</td>
+                        <td>Deploy portal frontend and configure smart ticket assignment workflows.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phase 2 (Weeks 3-4)</strong></td>
+                        <td>Asset Integration</td>
+                        <td>Migrate spreadsheets into a secure PostgreSQL relational digital inventory.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phase 3 (Week 5)</strong></td>
+                        <td>Analytics Rollout</td>
+                        <td>Launch real-time status tracking and management analytics dashboards.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 2rem; color: var(--text-muted); font-size: 0.95rem;">
+                <strong>Resource Needs:</strong> To execute this successfully, we require access to current asset data sheets for system migration, basic infrastructure deployment configuration, and a 30-minute alignment window with the core technical support team.
+            </p>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION FOOTER -->
+    <footer class="footer-ask">
+        <div class="container">
+            <h2 style="margin-bottom: 1rem;">Technology should support productivity, not hinder it.</h2>
+            <p style="margin-bottom: 2rem; color: #94a3b8;">Let's streamline operations, secure company assets, and eliminate down-time.</p>
+            <a href="mailto:example@organization.com?subject=OmniDesk%20Follow-up" class="cta-btn" style="background-color: var(--success);">Schedule 15-Minute Technical Review</a>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startSimulation() {
+            const screen = document.getElementById('sim-screen');
+            screen.innerHTML = '<div class="line-log">[System]: Initiating workflow trigger protocol...</div>';
+            
+            const steps = [
+                { time: 1000, text: '[Incoming Request]: WhatsApp/Manual channels intercepted.', class: 'line-log' },
+                { time: 2000, text: '[Data Link]: Logged to PostgreSQL. Mapping issue context...', class: 'line-log' },
+                { time: 3000, text: '📍 [Location Matched]: Office Floor 3 - Room 302 - Core Router B', class: 'line-success' },
+                { time: 4200, text: '[Smart Algorithm]: Evaluation active network workloads...', class: 'line-log' },
+                { time: 5500, text: '🤖 [Auto-Assigned]: Ticket assigned to Engineer with matching Network Hardware expertise.', class: 'line-success' },
+                { time: 6500, text: '[Status Updated]: Moved safely to "In Progress". Notifications deployed.', class: 'line-log' }
+            ];
+
+            steps.forEach(step => {
+                setTimeout(() => {
+                    const div = document.createElement('div');
+                    div.className = step.class;
+                    div.innerText = step.text;
+                    screen.appendChild(div);
+                    screen.scrollTop = screen.scrollHeight;
+                }, step.time);
+            });
+        }
+    </script>
+</body>
+</html>
